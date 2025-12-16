@@ -1,0 +1,554 @@
+<html lang="ar" dir="rtl" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وعــي | منصة دعم ADHD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fafafa; }
+        ::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4d4d8; }
+
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .blob {
+            position: absolute;
+            filter: blur(50px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 20px); }
+        }
+        .toast-enter { transform: translateY(100%); opacity: 0; }
+        .toast-enter-active { transform: translateY(0); opacity: 1; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .toast-exit { transform: translateY(0); opacity: 1; }
+        .toast-exit-active { transform: translateY(100%); opacity: 0; transition: all 0.3s ease-in; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 antialiased selection:bg-violet-100 selection:text-violet-700">
+    <div id="toast-container" class="fixed bottom-4 right-4 left-4 z-[100] flex flex-col gap-2 pointer-events-none sm:right-auto sm:left-4 sm:w-96"></div>
+    <nav class="sticky top-0 z-50 w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white shadow-sm shadow-violet-200">
+                    <span class="iconify" data-icon="lucide:zap" data-width="18"></span>
+                </div>
+                <span class="text-lg font-bold tracking-tighter text-zinc-900">وعــي</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#study" class="text-sm font-medium text-zinc-500 hover:text-violet-600 transition-colors">الدراسة</a>
+                <a href="#games" class="text-sm font-medium text-zinc-500 hover:text-violet-600 transition-colors">الألعاب</a>
+                <a href="#teachers" class="text-sm font-medium text-zinc-500 hover:text-violet-600 transition-colors">المعلمين</a>
+                <a href="#videos" class="text-sm font-medium text-zinc-500 hover:text-violet-600 transition-colors">المصادر</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="showToast('مرحباً بك! سيتم فتح تسجيل الدخول قريباً', 'info')" class="hidden sm:flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 transition-all shadow-sm">
+                    تسجيل الدخول
+                </button>
+                <button onclick="document.getElementById('study').scrollIntoView({behavior: 'smooth'})" class="rounded-full bg-violet-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-violet-700 shadow-sm shadow-violet-200 transition-all">
+                    ابدأ الآن
+                </button>
+            </div>
+        </div>
+    </nav>
+    <section class="relative overflow-hidden pt-16 pb-24 lg:pt-32">
+        <div class="blob bg-violet-200 w-96 h-96 rounded-full top-0 right-0 translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-blue-100 w-80 h-80 rounded-full bottom-0 left-0 -translate-x-1/2 translate-y-1/3"></div>
+
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-violet-50/50 px-3 py-1 text-xs font-medium text-violet-700 mb-6 backdrop-blur-sm">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+                </span>
+                بيئة تفاعلية ذكية
+            </div>
+            <h1 class="mx-auto max-w-4xl text-4xl font-semibold tracking-tight text-zinc-900 sm:text-6xl lg:leading-[1.1]">
+                نحول التشتت إلى <span class="text-violet-600">إبـداع</span> <br> والتعلم إلى <span class="text-blue-500">مـتـعـة</span>
+            </h1>
+            <p class="mx-auto mt-6 max-w-2xl text-lg text-zinc-500 leading-relaxed">
+                منصة متكاملة مصممة خصيصاً لأبطال الـ ADHD. جرب أدواتنا التفاعلية الآن بدون تسجيل.
+            </p>
+            <div class="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+                <button onclick="selectRole('طالب')" class="group relative flex flex-col items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-white p-6 text-center shadow-sm hover:border-blue-300 hover:shadow-md hover:shadow-blue-100 transition-all active:scale-95">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform">
+                        <span class="iconify" data-icon="lucide:smile" data-width="24"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-zinc-900">أنا طالب</h3>
+                        <p class="text-xs text-zinc-500 mt-1">أريد أن أدرس وألعب</p>
+                    </div>
+                </button>
+                <button onclick="selectRole('ولي أمر')" class="group relative flex flex-col items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-white p-6 text-center shadow-sm hover:border-violet-300 hover:shadow-md hover:shadow-violet-100 transition-all active:scale-95">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-violet-50 text-violet-600 group-hover:scale-110 transition-transform">
+                        <span class="iconify" data-icon="lucide:heart-handshake" data-width="24"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-zinc-900">أنا ولي أمر</h3>
+                        <p class="text-xs text-zinc-500 mt-1">أبحث عن دعم ومجتمع</p>
+                    </div>
+                </button>
+                <button onclick="selectRole('معلم')" class="group relative flex flex-col items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-white p-6 text-center shadow-sm hover:border-emerald-300 hover:shadow-md hover:shadow-emerald-100 transition-all active:scale-95">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 group-hover:scale-110 transition-transform">
+                        <span class="iconify" data-icon="lucide:graduation-cap" data-width="24"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-zinc-900">أنا معلم</h3>
+                        <p class="text-xs text-zinc-500 mt-1">أريد استراتيجيات</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+    <section id="study" class="py-20 bg-white relative">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">أدوات الدراسة والتركيز</h2>
+                <p class="mt-2 text-zinc-500">جرب المؤقت الذكي الآن لزيادة إنتاجيتك.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                <div class="relative overflow-hidden rounded-2xl border border-zinc-100 bg-zinc-50 p-8 shadow-sm lg:col-span-2 transition-colors duration-500" id="timer-card">
+                    <div class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-violet-100/50 to-transparent"></div>
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-8">
+                        <div class="w-full">
+                            <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 shadow-sm border border-zinc-100">
+                                <span id="timer-status-dot" class="h-2 w-2 rounded-full bg-zinc-300"></span>
+                                <span id="timer-status-text" class="text-xs font-medium text-zinc-600">جاهز للبدء</span>
+                            </div>
+                            <div class="text-6xl sm:text-7xl font-bold tracking-tight text-zinc-900 font-mono tabular-nums mb-2" id="timer-display">25:00</div>
+                            
+                            <div class="flex gap-2 mb-6 overflow-x-auto pb-2 sm:pb-0">
+                                <button onclick="setTimerMode(25)" class="whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium bg-violet-100 text-violet-700 hover:bg-violet-200 transition-colors">تركيز (25د)</button>
+                                <button onclick="setTimerMode(5)" class="whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium bg-zinc-200 text-zinc-600 hover:bg-zinc-300 transition-colors">استراحة (5د)</button>
+                                <button onclick="setTimerMode(15)" class="whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium bg-zinc-200 text-zinc-600 hover:bg-zinc-300 transition-colors">استراحة طويلة (15د)</button>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button id="btn-start" onclick="toggleTimer()" class="rounded-lg bg-zinc-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 shadow-lg shadow-zinc-200 active:scale-95 transition-all flex items-center gap-2">
+                                    <span class="iconify" data-icon="lucide:play" id="icon-play"></span> ابدأ
+                                </button>
+                                <button onclick="resetTimer()" class="rounded-lg bg-white border border-zinc-200 px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 active:scale-95 transition-all" title="إعادة تعيين">
+                                    <span class="iconify" data-icon="lucide:rotate-ccw"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative h-40 w-40 flex-shrink-0 flex items-center justify-center">
+                            <svg class="h-full w-full -rotate-90 transform" viewBox="0 0 100 100">
+                                <circle class="text-zinc-200" stroke-width="6" stroke="currentColor" fill="transparent" r="44" cx="50" cy="50"></circle>
+                                <circle id="timer-progress" class="text-violet-600 transition-all duration-1000 ease-linear" stroke-width="6" stroke-linecap="round" stroke="currentColor" fill="transparent" r="44" cx="50" cy="50" stroke-dasharray="276.46" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="iconify text-violet-600 animate-pulse" data-icon="lucide:hourglass" data-width="32"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="games" class="group relative overflow-hidden rounded-2xl bg-zinc-900 p-8 text-white shadow-md cursor-pointer transition-transform hover:-translate-y-1" onclick="openGameModal()">
+                    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+                    <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-purple-500 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+                    
+                    <div class="relative z-10 h-full flex flex-col justify-between">
+                        <div>
+                            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 backdrop-blur-sm border border-white/10">
+                                <span class="iconify" data-icon="lucide:gamepad-2" data-width="20"></span>
+                            </div>
+                            <h3 class="text-lg font-semibold">لعبة الذاكرة</h3>
+                            <p class="mt-2 text-sm text-zinc-400">درب ذاكرتك الآن! ابحث عن البطاقات المتطابقة في أسرع وقت.</p>
+                        </div>
+                        <button class="mt-6 w-full flex items-center justify-center gap-2 rounded-lg bg-white/10 py-2 text-sm font-medium hover:bg-white/20 transition-colors backdrop-blur-md border border-white/5">
+                            العب الآن <span class="iconify" data-icon="lucide:arrow-left" data-width="14"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="teachers" class="py-20 border-t border-zinc-100 bg-zinc-50/50">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+                <div>
+                    <div class="flex items-center gap-2 text-emerald-600 mb-4">
+                        <span class="iconify" data-icon="lucide:book-open-check" data-width="20"></span>
+                        <span class="text-sm font-semibold uppercase tracking-wider">دليل المعلمين</span>
+                    </div>
+                    <h2 class="text-3xl font-semibold tracking-tight text-zinc-900 mb-6">كيف تدعم طالب الـ ADHD؟</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                                <span class="iconify" data-icon="lucide:check" data-width="12"></span>
+                            </div>
+                            <span class="text-zinc-700 text-sm">اجعل التعليمات قصيرة، واضحة، ومباشرة.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                                <span class="iconify" data-icon="lucide:check" data-width="12"></span>
+                            </div>
+                            <span class="text-zinc-700 text-sm">اسمح بالحركة البسيطة أثناء الدرس.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                                <span class="iconify" data-icon="lucide:check" data-width="12"></span>
+                            </div>
+                            <span class="text-zinc-700 text-sm">قسّم المهام الكبيرة إلى خطوات صغيرة.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="rounded-xl bg-white p-6 shadow-sm border border-zinc-100 hover:border-orange-200 transition-colors">
+                        <div class="mb-4 h-10 w-10 flex items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+                            <span class="iconify" data-icon="lucide:alert-circle" data-width="20"></span>
+                        </div>
+                        <h3 class="font-semibold text-zinc-900">الأعراض</h3>
+                        <p class="mt-2 text-xs text-zinc-500">تشتت، اندفاعية، فرط حركة.</p>
+                    </div>
+                    <div class="rounded-xl bg-white p-6 shadow-sm border border-zinc-100 hover:border-blue-200 transition-colors">
+                        <div class="mb-4 h-10 w-10 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                            <span class="iconify" data-icon="lucide:brain-circuit" data-width="20"></span>
+                        </div>
+                        <h3 class="font-semibold text-zinc-900">نقاط القوة</h3>
+                        <p class="mt-2 text-xs text-zinc-500">إبداع، طاقة عالية، تركيز مفرط.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="videos" class="py-20 bg-zinc-900 text-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl font-semibold tracking-tight">مكتبة الفيديو التعليمية</h2>
+            </div>
+            <div class="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl shadow-violet-900/20 border border-zinc-800">
+                <div class="aspect-video w-full relative">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/w_Hk5O7QeJQ" title="الدحيح - فرط الحركة" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+                </div>
+                <div class="p-6 bg-zinc-800">
+                    <h3 class="text-xl font-medium text-white">فرط الحركة وتشتت الانتباه (ADHD)</h3>
+                    <p class="mt-2 text-sm text-zinc-400">شرح علمي مبسط من الدحيح.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="forum" class="py-20 bg-white">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-violet-600 font-medium text-sm">مجتمع الأهالي</span>
+                <h2 class="text-2xl font-semibold text-zinc-900 mt-2">لست وحدك</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="group rounded-xl border border-zinc-200 bg-white p-5 hover:border-violet-200 hover:shadow-sm transition-all">
+                    <div class="flex items-start gap-4">
+                        <div class="h-10 w-10 shrink-0 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                            <span class="iconify" data-icon="lucide:user" data-width="20"></span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-zinc-900">كيف أتعامل مع نوبات الغضب؟</h3>
+                            <p class="mt-1 text-sm text-zinc-500">ابني يرفض البدء في الواجبات...</p>
+                            <div class="mt-3 flex items-center gap-4 text-xs text-zinc-400">
+                                <button onclick="toggleLike(this)" class="flex items-center gap-1 hover:text-violet-600 transition-colors group-like">
+                                    <span class="iconify" data-icon="lucide:thumbs-up" data-width="14"></span> <span>24</span>
+                                </button>
+                                <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:message-circle" data-width="14"></span> 15 تعليق</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group rounded-xl border border-zinc-200 bg-white p-5 hover:border-violet-200 hover:shadow-sm transition-all">
+                    <div class="flex items-start gap-4">
+                        <div class="h-10 w-10 shrink-0 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                            <span class="iconify" data-icon="lucide:user" data-width="20"></span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-zinc-900">تنظيم الوقت بالألوان</h3>
+                            <p class="mt-1 text-sm text-zinc-500">تجربتي مع الجدول الملون كانت رائعة...</p>
+                            <div class="mt-3 flex items-center gap-4 text-xs text-zinc-400">
+                                <button onclick="toggleLike(this)" class="flex items-center gap-1 hover:text-violet-600 transition-colors group-like">
+                                    <span class="iconify" data-icon="lucide:thumbs-up" data-width="14"></span> <span>42</span>
+                                </button>
+                                <span class="flex items-center gap-1"><span class="iconify" data-icon="lucide:message-circle" data-width="14"></span> 8 تعليقات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="border-t border-zinc-200 bg-zinc-50 py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="flex h-6 w-6 items-center justify-center rounded bg-zinc-900 text-white">
+                    <span class="iconify" data-icon="lucide:zap" data-width="14"></span>
+                </div>
+                <span class="font-semibold text-zinc-900">وعــي</span>
+            </div>
+            <div class="text-xs text-zinc-400">© 2025 جميع الحقوق محفوظة.</div>
+        </div>
+    </footer>
+    <div id="game-modal" class="fixed inset-0 z-[60] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex min-h-screen items-center justify-center p-4 text-center sm:p-0">
+            <div class="fixed inset-0 bg-zinc-900/80 backdrop-blur-sm transition-opacity" onclick="closeGameModal()"></div>
+            
+            <div class="relative transform overflow-hidden rounded-2xl bg-white text-right shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-zinc-200">
+                <div class="bg-zinc-50 px-4 py-3 flex justify-between items-center border-b border-zinc-200">
+                    <h3 class="text-base font-semibold leading-6 text-zinc-900" id="modal-title">لعبة الذاكرة</h3>
+                    <button type="button" class="text-zinc-400 hover:text-zinc-500" onclick="closeGameModal()">
+                        <span class="iconify" data-icon="lucide:x" data-width="20"></span>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4 text-sm text-zinc-500">
+                        <span>الحركات: <span id="game-moves" class="font-bold text-violet-600">0</span></span>
+                        <button onclick="initGame()" class="text-xs text-violet-600 hover:underline">إعادة اللعب</button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-3 w-full aspect-square" id="game-grid">
+                    </div>
+                    <div id="game-win-msg" class="hidden mt-4 text-center text-emerald-600 font-semibold text-sm bg-emerald-50 py-2 rounded-lg">
+                        أحسنت! لقد فزت 🎉
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let icon = type === 'success' ? 'check-circle' : 'info';
+            let color = type === 'success' ? 'text-emerald-500' : 'text-blue-500';
+            let bg = 'bg-white';
+            
+            toast.className = `pointer-events-auto flex w-full items-center gap-3 rounded-lg border border-zinc-100 ${bg} p-4 shadow-lg shadow-zinc-200/50 toast-enter`;
+            toast.innerHTML = `
+                <span class="iconify ${color} shrink-0" data-icon="lucide:${icon}" data-width="20"></span>
+                <p class="text-sm font-medium text-zinc-700">${message}</p>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-enter-active');
+            });
+            setTimeout(() => {
+                toast.classList.remove('toast-enter-active');
+                toast.classList.add('toast-exit-active');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        function selectRole(role) {
+            showToast(`أهلاً بك يا ${role}! جاري تخصيص التجربة...`, 'success');
+            setTimeout(() => {
+                document.getElementById('study').scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        }
+        let timerTime = 25 * 60;
+        let initialTime = 25 * 60;
+        let timerInterval = null;
+        let isRunning = false;
+
+        const display = document.getElementById('timer-display');
+        const progressCircle = document.getElementById('timer-progress');
+        const statusText = document.getElementById('timer-status-text');
+        const statusDot = document.getElementById('timer-status-dot');
+        const btnStart = document.getElementById('btn-start');
+        const iconPlay = document.getElementById('icon-play');
+        const fullDashArray = 276.46;
+
+        function updateDisplay() {
+            const m = Math.floor(timerTime / 60);
+            const s = timerTime % 60;
+            display.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            const fraction = timerTime / initialTime;
+            const offset = fullDashArray - (fraction * fullDashArray);
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                btnStart.classList.remove('bg-zinc-800');
+                btnStart.classList.add('bg-zinc-900');
+                btnStart.innerHTML = '<span class="iconify" data-icon="lucide:play" data-width="16"></span> استئناف';
+                statusText.textContent = "مؤقت";
+                statusDot.classList.remove('animate-pulse', 'bg-red-500');
+                statusDot.classList.add('bg-amber-400');
+            } else {
+                isRunning = true;
+                btnStart.classList.remove('bg-zinc-900');
+                btnStart.classList.add('bg-zinc-800');
+                btnStart.innerHTML = '<span class="iconify" data-icon="lucide:pause" data-width="16"></span> إيقاف';
+                statusText.textContent = "جاري التركيز...";
+                statusDot.classList.remove('bg-zinc-300', 'bg-amber-400');
+                statusDot.classList.add('bg-red-500', 'animate-pulse');
+                
+                timerInterval = setInterval(() => {
+                    if (timerTime > 0) {
+                        timerTime--;
+                        updateDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isRunning = false;
+                        showToast('انتهى الوقت! خذ استراحة.', 'success');
+                        playBeep();
+                        resetTimerUI();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerTime = initialTime;
+            updateDisplay();
+            resetTimerUI();
+        }
+
+        function resetTimerUI() {
+            isRunning = false;
+            btnStart.innerHTML = '<span class="iconify" data-icon="lucide:play" data-width="16"></span> ابدأ';
+            statusText.textContent = "جاهز";
+            statusDot.className = 'h-2 w-2 rounded-full bg-zinc-300';
+            progressCircle.style.strokeDashoffset = 0;
+        }
+
+        function setTimerMode(minutes) {
+            resetTimer();
+            initialTime = minutes * 60;
+            timerTime = initialTime;
+            updateDisplay();
+            showToast(`تم ضبط المؤقت على ${minutes} دقيقة`, 'info');
+        }
+
+        function playBeep() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+                oscillator.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            } catch(e) {}
+        }
+        const gameIcons = [
+            'sun', 'moon', 'star', 'cloud', 
+            'zap', 'heart', 'anchor', 'music'
+        ];
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let isLocked = false;
+        function openGameModal() {
+            document.getElementById('game-modal').classList.remove('hidden');
+            initGame();
+        }
+
+        function closeGameModal() {
+            document.getElementById('game-modal').classList.add('hidden');
+        }
+        function initGame() {
+            const grid = document.getElementById('game-grid');
+            grid.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            isLocked = false;
+            document.getElementById('game-moves').textContent = '0';
+            document.getElementById('game-win-msg').classList.add('hidden');
+            let deck = [...gameIcons, ...gameIcons];
+            deck.sort(() => Math.random() - 0.5);
+
+            deck.forEach((icon, index) => {
+                const card = document.createElement('div');
+                card.className = 'relative w-full h-full cursor-pointer perspective-1000 group';
+                card.innerHTML = `
+                    <div class="card-inner w-full h-full relative transform-style-3d transition-all duration-500 rounded-xl shadow-sm border border-zinc-200" data-icon="${icon}" data-index="${index}" onclick="flipCard(this)">
+                        <div class="absolute inset-0 w-full h-full bg-violet-600 rounded-xl backface-hidden flex items-center justify-center">
+                             <span class="iconify text-white/50" data-icon="lucide:zap" data-width="20"></span>
+                        </div>
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-xl backface-hidden rotate-y-180 flex items-center justify-center border-2 border-violet-100">
+                             <span class="iconify text-violet-600" data-icon="lucide:${icon}" data-width="28"></span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(cardInner) {
+            if (isLocked) return;
+            if (cardInner.classList.contains('rotate-y-180')) return;
+
+            cardInner.classList.add('rotate-y-180');
+            flippedCards.push(cardInner);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('game-moves').textContent = moves;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const icon1 = card1.getAttribute('data-icon');
+            const icon2 = card2.getAttribute('data-icon');
+
+            if (icon1 === icon2) {
+                matchedPairs++;
+                flippedCards = [];
+                if (matchedPairs === 8) {
+                    setTimeout(() => {
+                        document.getElementById('game-win-msg').classList.remove('hidden');
+                        showToast('ممتاز! لقد فزت في اللعبة 🎉', 'success');
+                    }, 500);
+                }
+            } else {
+                isLocked = true;
+                setTimeout(() => {
+                    card1.classList.remove('rotate-y-180');
+                    card2.classList.remove('rotate-y-180');
+                    flippedCards = [];
+                    isLocked = false;
+                }, 1000);
+            }
+        }
+        function toggleLike(btn) {
+            const icon = btn.querySelector('.iconify');
+            const countSpan = btn.querySelector('span:last-child');
+            let count = parseInt(countSpan.textContent);
+            
+            if (btn.classList.contains('text-violet-600')) {
+                btn.classList.remove('text-violet-600');
+                icon.style.fill = 'none';
+                count--;
+            } else {
+                btn.classList.add('text-violet-600');
+                count++;
+                showToast('تم الإعجاب بالمنشور', 'success');
+            }
+            countSpan.textContent = count;
+        }
+        updateDisplay();
+    </script>
+
+</body></html>
+<!-- lazem ykoon fe net 3shan el dezayn beta3 el icons yeshteghal -->
